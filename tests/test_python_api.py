@@ -56,3 +56,13 @@ def test_python_m_labelint() -> None:
     )
     assert res.returncode == 0
     assert res.stdout.strip().startswith("labelint ")
+
+
+def test_lint_file_name_outside_ascii(tmp_path: Path) -> None:
+    (tmp_path / "images").mkdir()
+    (tmp_path / "labels").mkdir()
+    (tmp_path / "data.yaml").write_text("names: [dog]\ntrain: images\n")
+    (tmp_path / "images" / "chó.png").write_bytes(b"not a png")
+    (tmp_path / "labels" / "chó.txt").write_text("0 0.5 0.5 0.2 0.2\n")
+    report = labelint.lint(tmp_path)
+    assert {Path(issue["image"]).name for issue in report["issues"]} == {"chó.png"}
