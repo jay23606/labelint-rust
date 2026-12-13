@@ -24,9 +24,9 @@ def test_lint_broken() -> None:
 
 
 def test_lint_extra_args() -> None:
-    report = labelint.lint(FIXTURES / "broken", args=["--allow", "missing-label"])
+    report = labelint.lint(FIXTURES / "broken", args=["--allow", "missing-image"])
     assert isinstance(report, dict)
-    assert all(issue["rule"] != "missing-label" for issue in report["issues"])
+    assert all(issue["rule"] != "missing-image" for issue in report["issues"])
 
 
 def test_lint_missing_path() -> None:

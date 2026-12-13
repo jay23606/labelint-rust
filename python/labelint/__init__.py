@@ -53,7 +53,7 @@ def _run(args: Sequence[str]) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [_find_binary(), *args],
         capture_output=True,
-        text=True,
+        encoding="utf-8",
         check=False,
     )
 
