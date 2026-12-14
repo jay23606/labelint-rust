@@ -14,6 +14,8 @@ All notable changes to this project are documented here. The format follows
   fish or PowerShell. By @kanalia7355 (#168).
 - Shell completions now offer the rule names after `labelint rules` and
   after `-A`/`--allow`.
+- An example of labelint as a DVC stage before the training, in
+  `examples/dvc/`. By @Thien021103 (#172).
 
 ## [0.13.1] - 2026-12-13
 

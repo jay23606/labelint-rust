@@ -601,6 +601,15 @@ toolchain (1.88 or newer) or installs one. If labelint is already installed,
 use the `labelint-system` hook instead, which runs the `labelint` on your
 `PATH`.
 
+### DVC
+
+In a [DVC](https://dvc.org) pipeline, lint the dataset in a stage before
+training. labelint exits with status 1 when it finds errors, so DVC stops there
+and does not train.
+[examples/dvc](https://github.com/lehuuchinh/labelint-rust/tree/main/examples/dvc)
+has a `dvc.yaml` with the two stages and shows a run that stops and one that
+passes.
+
 ### Stratified splits without leakage
 
 `labelint split` writes `train.txt` / `val.txt` / `test.txt` image lists that
