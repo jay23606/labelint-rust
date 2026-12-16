@@ -24,6 +24,7 @@ doesn't recognize your layout, pass `--format imagefolder`.
 | --- | --- |
 | `hidden-class-folder` | `train/.ipynb_checkpoints/` looks like a class to torchvision. |
 | `empty-class-folder` | `train/dog/` contains no images torchvision can load. |
+| `class-folders-differ` | `val/` has no `dog/` folder, so torchvision numbers `fox` 1 in `val` and 2 in `train`. |
 | `ignored-image-file` | `train/dog/clip.gif` has an extension torchvision skips. |
 | `missing-label` | `train/unfiled.png` is directly in the split, not in a class folder. |
 | `unused-class` | The class `dog` is defined by a folder, but no loaded image is assigned to it anywhere. |

@@ -236,6 +236,10 @@
           "description": "Roboflow exports of one source photo appear in more than one split.",
           "enum": ["error", "warning", "note", "off"]
         },
+        "class-folders-differ": {
+          "description": "Class folders differ between splits, so torchvision numbers the classes differently in each split.",
+          "enum": ["error", "warning", "note", "off"]
+        },
         "unlabeled-object": {
           "description": "A model finds an object where no box is labelled (--predictions).",
           "enum": ["error", "warning", "note", "off"]
@@ -329,6 +333,7 @@
         "duplicate-image",
         "split-leakage",
         "same-source-in-splits",
+        "class-folders-differ",
         "unlabeled-object",
         "wrong-class",
         "misplaced-box",

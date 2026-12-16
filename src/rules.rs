@@ -116,6 +116,9 @@ pub enum Rule {
     SplitLeakage,
     /// Roboflow exports of one source photo appear in more than one split.
     SameSourceInSplits,
+    /// The class folders of a split are not the same as those of the training
+    /// split, so torchvision numbers the classes differently in each split.
+    ClassFoldersDiffer,
     /// A model finds an object where no box is labelled (`--predictions`).
     UnlabeledObject,
     /// A model sees a labelled object or image as another class (`--predictions`).
@@ -130,7 +133,7 @@ pub enum Rule {
 
 impl Rule {
     /// All rules, in documentation order.
-    pub const ALL: [Rule; 41] = [
+    pub const ALL: [Rule; 42] = [
         Rule::ParseError,
         Rule::MixedLabelRows,
         Rule::MixedLabelFiles,
@@ -167,6 +170,7 @@ impl Rule {
         Rule::DuplicateImage,
         Rule::SplitLeakage,
         Rule::SameSourceInSplits,
+        Rule::ClassFoldersDiffer,
         Rule::UnlabeledObject,
         Rule::WrongClass,
         Rule::MisplacedBox,
@@ -213,6 +217,7 @@ impl Rule {
             Rule::DuplicateImage => "duplicate-image",
             Rule::SplitLeakage => "split-leakage",
             Rule::SameSourceInSplits => "same-source-in-splits",
+            Rule::ClassFoldersDiffer => "class-folders-differ",
             Rule::UnlabeledObject => "unlabeled-object",
             Rule::WrongClass => "wrong-class",
             Rule::MisplacedBox => "misplaced-box",
@@ -240,7 +245,8 @@ impl Rule {
             | Rule::SizeMismatch
             | Rule::InvalidReference
             | Rule::RepeatedTrackId
-            | Rule::SplitLeakage => Severity::Error,
+            | Rule::SplitLeakage
+            | Rule::ClassFoldersDiffer => Severity::Error,
             Rule::BoxOutOfBounds
             | Rule::MissingLabel
             | Rule::DuplicateBox
@@ -343,6 +349,9 @@ impl Rule {
             }
             Rule::SameSourceInSplits => {
                 "Roboflow exports of one source photo appear in more than one split."
+            }
+            Rule::ClassFoldersDiffer => {
+                "Class folders differ between splits, so torchvision numbers the classes differently in each split."
             }
             Rule::UnlabeledObject => {
                 "A model finds an object where no box is labelled (--predictions)."
@@ -472,6 +481,9 @@ impl Rule {
             }
             Rule::SameSourceInSplits => {
                 "Put every copy of the same source photo in one split, or split again with `labelint split`, which keeps Roboflow source groups together. If two unrelated photos happened to share a file name before upload, allow the rule."
+            }
+            Rule::ClassFoldersDiffer => {
+                "Make every split hold the same class folders. torchvision numbers the classes of each split on its own, from the sorted folder names, so a missing folder shifts the ids of the classes after it. Folders that differ only by case or spaces are two different classes: rename one."
             }
             Rule::UnlabeledObject => {
                 "Look at the image. If the model is right, add the missing box; if it is wrong, leave the labels as they are."

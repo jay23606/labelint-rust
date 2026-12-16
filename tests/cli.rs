@@ -1988,7 +1988,7 @@ fn stats_and_rules_commands() {
     let (code, stdout, _) = labelint(&["rules"]);
     assert_eq!(code, 0);
     let line_count = stdout.lines().count();
-    assert_eq!(line_count, 41);
+    assert_eq!(line_count, 42);
     assert!(stdout.contains("split-leakage") && stdout.contains("wrong-class"));
 
     let (code, stdout, _) = labelint(&["rules", "--output", "json"]);
@@ -3321,6 +3321,18 @@ fn class_folders_are_a_classification_dataset() {
             .unwrap()
             .contains("`.gif`")
     );
+    assert!(
+        find(&v, "class-folders-differ")["message"]
+            .as_str()
+            .unwrap()
+            .contains("split `val` has no folder for class `bird`")
+    );
+    assert!(
+        find(&v, "class-folders-differ")["message"]
+            .as_str()
+            .unwrap()
+            .contains("numbers `cat` 0 there and 1 in `train`")
+    );
     assert!(rules_of(&v).contains(&"split-leakage".to_string()), "{v:#}");
 
     let (_, stdout, _) = labelint(&["lint", s(dir.path())]);
@@ -3357,8 +3369,9 @@ fn class_folders_are_a_classification_dataset() {
     );
     assert!(stdout.contains("images outside class folders (no class): 1"));
 
-    // Forcing the format works, and the empty class folder is an error even
-    // without --deep; detection-only commands refuse.
+    // Forcing the format works, and the empty class folder and the
+    // differing class folders are errors even without --deep;
+    // detection-only commands refuse.
     let (code, _, stderr) = labelint(&["lint", s(dir.path()), "--format", "imagefolder"]);
     assert_eq!(code, 1, "{stderr}");
     let out = dir.path().join("out");
