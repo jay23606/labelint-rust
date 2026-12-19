@@ -456,6 +456,7 @@ The format is detected from the path. You can force it with `--format`.
 | `split-leakage` | error | The same image (or, with `--deep`, a near-identical one) is in two splits. |
 | `empty-class-folder` | error | Class folder has no images; torchvision's ImageFolder refuses to load the split. |
 | `box-out-of-bounds` | warning | Box extends beyond the image border. |
+| `degenerate-polygon` | warning | Polygon has (almost) zero area, leaving an empty mask. |
 | `missing-label` | warning | Image has no label file (trainers treat it as background). |
 | `duplicate-box` | warning | Two boxes of the same class cover the same object (IoU ≥ 0.95). |
 | `conflicting-labels` | warning | Two boxes of different classes cover the same object, or copies of an image are in different classes (`--deep`). |
